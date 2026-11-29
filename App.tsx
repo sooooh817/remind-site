@@ -8,27 +8,30 @@ import { Access } from './components/Access';
 import { Footer } from './components/Footer';
 import { BackgroundElements } from './components/BackgroundElements';
 import { Breath } from './components/Breath';
-import { Topics } from './components/Topics';
-import { AnonymousPost } from './components/AnonymousPost';
-import { Gamepad2 } from 'lucide-react';
+import { ReservationSection } from './components/ReservationSection';
+import { BookingModal } from './components/BookingModal';
+import { FloatingBookingButton } from './components/FloatingBookingButton';
 
 export default function App() {
-  // タブの状態管理 ('home' | 'relax' | 'letter')
-  const [activeTab, setActiveTab] = useState<'home' | 'relax' | 'letter'>('home');
+  // タブの状態管理 ('home' | 'relax' | 'reserve')
+  const [activeTab, setActiveTab] = useState<'home' | 'relax' | 'reserve'>('home');
+  // 予約前モーダルの開閉状態
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
+  const openBookingModal = () => setIsBookingModalOpen(true);
+  const closeBookingModal = () => setIsBookingModalOpen(false);
+
+  const handleTabChange = (tab: 'home' | 'relax' | 'reserve') => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // ナビゲーション設定
   const homeTabs = [
     { id: 'about', label: 'About' },
     { id: 'profile', label: 'Profile' },
     { id: 'location', label: 'Access' },
-    { id: 'letter', label: 'Letter' },
-  ];
-
-  const relaxTabs = [
-    { id: 'breath', label: 'Breath' },
-    { id: 'topics', label: 'Topics' },
-    { id: 'game', label: 'Game' },
-    { id: 'letter', label: 'Letter' },
+    { id: 'reserve', label: 'Reserve' },
   ];
 
   return (
@@ -46,12 +49,10 @@ export default function App() {
       {/* Main Content Container (Relative z-10 to sit above background) */}
       <main className="relative z-10 max-w-lg mx-auto min-h-screen flex flex-col w-full">
         {/* Header with Top-Right Switcher */}
-        <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Header activeTab={activeTab} setActiveTab={handleTabChange} />
         
-        {/* Scroll Navigation (Context aware) */}
+        {/* Scroll Navigation (Home tab only) */}
         {activeTab === 'home' && <Navigation tabs={homeTabs} />}
-        {activeTab === 'relax' && <Navigation tabs={relaxTabs} />}
-        {/* 'letter' tab does not need scroll navigation as it's a single screen */}
         
         <div className="flex flex-col gap-20 px-8 py-8 min-h-[80vh]">
           
@@ -72,16 +73,16 @@ export default function App() {
                 <Access />
               </div>
 
-              {/* Anonymous Post at the bottom */}
-              <div id="letter" className="scroll-mt-32">
-                 <AnonymousPost />
+              {/* Reservation Section at the bottom */}
+              <div id="reserve" className="scroll-mt-32">
+                 <ReservationSection variant="section" onOpenBooking={openBookingModal} />
               </div>
             </div>
           )}
 
           {/* === RELAX ROOM CONTENT === */}
           {activeTab === 'relax' && (
-            <div className="animate-fade-in-up flex flex-col gap-16">
+            <div className="animate-fade-in-up flex flex-col gap-10">
               <div className="text-center mt-4">
                 <h2 className="text-3xl font-serif italic text-deepSage mb-3">Relax Room</h2>
                 <p className="text-xs text-darkGray/60 font-medium tracking-wide leading-relaxed">
@@ -89,67 +90,28 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Breathing Tool */}
+              {/* Breathing Tool + 予約誘導マイクロCTA */}
               <div id="breath" className="scroll-mt-32">
-                <Breath />
+                <Breath onOpenBooking={openBookingModal} />
               </div>
-
-              {/* Chat Topics */}
-              <div id="topics" className="scroll-mt-32 flex flex-col gap-6">
-                 <div className="flex items-center gap-4 px-2">
-                    <h3 className="text-lg font-serif italic text-deepSage/40">Chat Topics</h3>
-                    <div className="h-[1px] flex-grow bg-deepSage/10"></div>
-                 </div>
-                 <Topics />
-              </div>
-
-              {/* Game Section (Placeholder) */}
-              <div id="game" className="scroll-mt-32 flex flex-col gap-6">
-                 <div className="flex items-center gap-4 px-2">
-                    <h3 className="text-lg font-serif italic text-deepSage/40">Mini Game</h3>
-                    <div className="h-[1px] flex-grow bg-deepSage/10"></div>
-                 </div>
-                 
-                 <div className="glass-card rounded-[32px] p-8 flex flex-col items-center text-center gap-4 py-12">
-                    <div className="w-16 h-16 bg-sageGreen/10 rounded-full flex items-center justify-center mb-2">
-                      <Gamepad2 className="text-deepSage opacity-50 w-8 h-8" />
-                    </div>
-                    <h4 className="text-deepSage font-bold text-lg">Coming Soon...</h4>
-                    <p className="text-xs text-darkGray/60 leading-relaxed">
-                      所要時間5～10分程度の<br/>
-                      ミニゲームを準備中です。<br/>
-                      ランキングにも対応。
-                    </p>
-                 </div>
-              </div>
-
-              {/* Anonymous Post at the bottom */}
-              <div id="letter" className="scroll-mt-32">
-                 <AnonymousPost />
-              </div>
-
             </div>
           )}
 
-          {/* === LETTER TAB CONTENT === */}
-          {activeTab === 'letter' && (
-             <div className="animate-fade-in-up flex flex-col items-center justify-center min-h-[60vh] gap-8">
-               <div className="text-center">
-                  <h2 className="text-3xl font-serif italic text-deepSage mb-2">Letter</h2>
-                  <p className="text-xs text-darkGray/60 font-medium tracking-wide">
-                    言葉にして、手放す。
-                  </p>
-               </div>
-               <div className="w-full">
-                  <AnonymousPost />
-               </div>
-             </div>
+          {/* === RESERVE TAB CONTENT === */}
+          {activeTab === 'reserve' && (
+             <ReservationSection variant="page" onOpenBooking={openBookingModal} />
           )}
 
         </div>
 
         <Footer />
       </main>
+
+      {/* 常設の予約フローティングCTAボタン */}
+      <FloatingBookingButton onClick={openBookingModal} />
+
+      {/* 予約前モーダル */}
+      <BookingModal isOpen={isBookingModalOpen} onClose={closeBookingModal} />
     </div>
   );
 }

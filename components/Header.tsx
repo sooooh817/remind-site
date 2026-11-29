@@ -1,8 +1,8 @@
 import React from 'react';
 
 interface HeaderProps {
-  activeTab?: 'home' | 'relax' | 'letter';
-  setActiveTab?: (tab: 'home' | 'relax' | 'letter') => void;
+  activeTab?: 'home' | 'relax' | 'reserve';
+  setActiveTab?: (tab: 'home' | 'relax' | 'reserve') => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
@@ -63,14 +63,14 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
           <span className="text-darkGray/20 text-[10px] font-light">/</span>
 
           <button
-            onClick={() => setActiveTab('letter')}
+            onClick={() => setActiveTab('reserve')}
             className={`text-[11px] font-serif italic transition-all duration-300 ${
-              activeTab === 'letter' 
+              activeTab === 'reserve' 
                 ? 'text-deepSage font-bold' 
                 : 'text-darkGray/40 hover:text-sageGreen'
             }`}
           >
-            Letter
+            Reserve
           </button>
         </div>
       )}

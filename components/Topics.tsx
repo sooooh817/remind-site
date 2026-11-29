@@ -1,6 +1,11 @@
 import React from 'react';
+import { MicroCta } from './MicroCta';
 
-export const Topics: React.FC = () => {
+interface TopicsProps {
+  onOpenBooking?: () => void;
+}
+
+export const Topics: React.FC<TopicsProps> = ({ onOpenBooking }) => {
   // 話題にしやすいトピック10選（ジャンル不問・ポジティブ寄り）
   const topics = [
     { id: 1, icon: '🍰', title: '話題のコンビニ新作スイーツ', desc: 'ローソン：　セブン：　ファミマ：　' },
@@ -33,8 +38,18 @@ export const Topics: React.FC = () => {
           </div>
         ))}
       </div>
+
+      {/* トピック末尾のマイクロCTA */}
+      {onOpenBooking && (
+        <MicroCta
+          message="ひとりで抱えるのがしんどいときは、誰かに話すだけでも少し軽くなります。雑談レベルでも大歓迎です。"
+          buttonLabel="30分の枠をのぞいてみる"
+          onOpenBooking={onOpenBooking}
+          className="mt-8"
+        />
+      )}
       
-      <div className="mt-12 text-center opacity-50">
+      <div className="mt-10 text-center opacity-50">
         <p className="text-[10px] font-serif italic text-darkGray">Take a deep breath...</p>
       </div>
     </div>

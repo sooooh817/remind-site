@@ -18,7 +18,7 @@ export const Concept: React.FC = () => {
 
         <div className="flex flex-col gap-6 relative z-10">
           <p className="text-[15px] leading-8 text-darkGray font-medium">
-            <span className="font-bold text-deepSage">Re:mind</span> は、スタッフ専用の相談窓口です。<br/>愚痴から世間話まで"誰か"を求めるときにご利用ください。
+            <span className="font-bold text-deepSage">Re:mind</span> は、スタッフ専用の相談窓口です。<br/>仕事からプライベートの悩みまでご相談ください。
           </p>
           <p className="text-[14px] leading-7 text-darkGray/80">
             わたしもあなたも<br/>上司への報告義務はありません。<br/>
