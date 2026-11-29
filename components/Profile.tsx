@@ -27,7 +27,7 @@ export const Profile: React.FC = () => {
                 メンタルヘルス・マネジメント検定Ⅰ種・Ⅱ種　取得
               </span>
               <span className="px-5 py-1.5 bg-sageGreen/10 rounded-full text-xs text-deepSage font-bold border border-sageGreen/20 shadow-sm">
-                メンタルサポーター研修　終了
+                メンタルサポーター研修　修了
               </span>
             </div>
 
